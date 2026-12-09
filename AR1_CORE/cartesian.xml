@@ -1,0 +1,166 @@
+<mujoco model="AR1_revised_XYZ">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="true" inertiagrouprange="0 0" />
+  <option timestep=".001" integrator="implicitfast" />
+  <default>
+    <default class="machine">
+      <geom contype="1" conaffinity="1" density="2700" friction=".6 .01 .001" />
+      <joint type="slide" damping="15" armature=".03" limited="true" />
+      <position kp="6000" kv="250" ctrllimited="true" forcelimited="true" forcerange="-300 300" />
+      <default class="trim">
+        <geom contype="0" conaffinity="0" group="2" mass="0" />
+      </default>
+    </default>
+  </default>
+  <asset>
+    <material name="aluminium" rgba=".73 .77 .81 1" specular=".25" shininess=".35" />
+    <material name="steel" rgba=".29 .34 .40 1" specular=".25" shininess=".35" />
+    <material name="blue" rgba=".025 .23 .36 1" specular=".25" shininess=".35" />
+    <material name="black" rgba=".055 .065 .080 1" specular=".25" shininess=".35" />
+    <material name="copper" rgba=".83 .47 .18 1" specular=".25" shininess=".35" />
+    <material name="yellow" rgba=".95 .66 .13 1" specular=".25" shininess=".35" />
+    <material name="teal" rgba=".03 .58 .56 1" specular=".35" shininess=".45" />
+    <material name="z_orange" rgba=".92 .40 .12 1" specular=".35" shininess=".45" />
+    <material name="fastener" rgba=".17 .20 .24 1" specular=".35" shininess=".45" />
+    <material name="arc_visual" rgba="1 .55 .12 0" emission=".8" />
+  </asset>
+  <worldbody>
+    <!-- Fixed workshop light; no arc physics. -->
+    <light name="workshop_light" pos="0 0 1" dir="0 0 -1" castshadow="false" />
+    <body name="frame" childclass="machine">
+      <geom name="foot00" type="box" pos="-0.4 -0.28 .015" size=".04 .04 .015" material="black" />
+      <geom name="post00" type="box" pos="-0.4 -0.28 .345" size=".022 .025 .315" material="aluminium" />
+      <geom name="slot00" type="box" pos="-0.3775 -0.28 .345" size=".0005 .008 .29" material="black" class="trim" />
+      <geom name="foot01" type="box" pos="-0.4 0.28 .015" size=".04 .04 .015" material="black" />
+      <geom name="post01" type="box" pos="-0.4 0.28 .345" size=".022 .025 .315" material="aluminium" />
+      <geom name="slot01" type="box" pos="-0.3775 0.28 .345" size=".0005 .008 .29" material="black" class="trim" />
+      <geom name="foot10" type="box" pos="0.4 -0.28 .015" size=".04 .04 .015" material="black" />
+      <geom name="post10" type="box" pos="0.4 -0.28 .345" size=".022 .025 .315" material="aluminium" />
+      <geom name="slot10" type="box" pos="0.42250000000000004 -0.28 .345" size=".0005 .008 .29" material="black" class="trim" />
+      <geom name="foot11" type="box" pos="0.4 0.28 .015" size=".04 .04 .015" material="black" />
+      <geom name="post11" type="box" pos="0.4 0.28 .345" size=".022 .025 .315" material="aluminium" />
+      <geom name="slot11" type="box" pos="0.42250000000000004 0.28 .345" size=".0005 .008 .29" material="black" class="trim" />
+      <geom name="x_support0" type="box" pos="0 -0.28 .68" size=".422 .025 .02" material="aluminium" />
+      <geom name="x_rail0" type="box" pos="0 -0.28 .704" size=".37 .009 .004" material="steel" />
+      <geom name="lower_long0" type="box" pos="0 -0.28 .07" size=".378 .025 .02" material="aluminium" />
+      <geom name="x_support1" type="box" pos="0 0.28 .68" size=".422 .025 .02" material="aluminium" />
+      <geom name="x_rail1" type="box" pos="0 0.28 .704" size=".37 .009 .004" material="steel" />
+      <geom name="lower_long1" type="box" pos="0 0.28 .07" size=".378 .025 .02" material="aluminium" />
+      <geom name="lower_cross0" type="box" pos="-0.4 0 .07" size=".022 .255 .02" material="aluminium" />
+      <geom name="lower_cross1" type="box" pos="0.4 0 .07" size=".022 .255 .02" material="aluminium" />
+      <body name="x_bridge" pos="-.315 0 0" gravcomp="1">
+        <joint name="x_slide" axis="1 0 0" range="0 .4" />
+        <geom name="x_bearing0" type="box" pos="0 -0.28 .721" size=".045 .022 .013" material="black" />
+        <geom name="x_bearing1" type="box" pos="0 0.28 .721" size=".045 .022 .013" material="black" />
+        <geom name="cross_beam" type="box" pos="0 0 .759" size=".03 .32 .025" material="blue" />
+        <geom name="y_rail0.744" type="box" pos=".034 0 0.744" size=".004 .225 .005" material="steel" />
+        <geom name="y_rail0.774" type="box" pos=".034 0 0.774" size=".004 .225 .005" material="steel" />
+        <body name="y_saddle" pos="0 -.15 0" gravcomp="1">
+          <joint name="y_slide" axis="0 1 0" range="0 .3" />
+          <geom name="y_bearing" type="box" pos=".044 0 .759" size=".006 .032 .023" material="black" />
+          <geom name="saddle_plate" type="box" pos=".056 0 .759" size=".006 .05 .045" material="teal" />
+          <geom name="z_backplate" type="box" pos=".072 0 .665" size=".010 .048 .20" material="blue" />
+          <geom name="z_rail0" type="box" pos=".087 -0.031 .665" size=".005 .006 .180" material="steel" />
+          <geom name="z_rail1" type="box" pos=".087 0.031 .665" size=".005 .006 .180" material="steel" />
+          <geom name="z_drive" type="cylinder" pos=".100 0 .900" size=".024 .025" material="black" />
+          <body name="z_ram" gravcomp="1">
+            <joint name="z_slide" axis="0 0 -1" range="0 .25" />
+            <geom name="ram" type="box" pos=".120 0 .675" size=".012 .042 .135" material="aluminium" />
+            <geom name="tool_plate" type="box" pos=".120 0 .551" size=".035 .045 .009" material="z_orange" />
+            <geom name="torch_holder" type="cylinder" pos=".115 0 .525" size=".025 .017" material="black" />
+            <geom name="torch_grip" type="cylinder" pos=".115 0 .49" size=".017 .026" material="black" />
+            <geom name="torch_neck" type="cylinder" pos=".115 0 .445" size=".009 .019" material="steel" />
+            <geom name="torch_nozzle" type="cylinder" pos=".115 0 .415" size=".012 .011" material="copper" />
+            <site name="torch_tcp" pos=".115 0 .400" size=".001" rgba="1 .3 0 1" group="3" />
+            <geom name="arc_visual" type="sphere" pos=".115 0 .400" size=".009" material="arc_visual" rgba="1 .55 .12 0" class="trim" />
+            <geom name="camera_arm" type="box" pos=".165 0 .535" size=".055 .008 .006" material="aluminium" />
+            <geom name="camera_housing" type="box" pos=".185 0 .515" size=".020 .018 .014" material="teal" />
+            <geom name="camera_lens" type="cylinder" pos=".185 0 .496" size=".009 .005" material="black" />
+            <!-- Nadir camera: optical axis projects 70 mm ahead of TCP on horizontal plane. -->
+            <camera name="seam_camera" pos=".185 0 .490" xyaxes="0 -1 0 1 0 0" fovy="50" />
+            <site name="camera_optical_center" pos=".185 0 .490" size=".001" group="3" />
+            <geom name="z_bearing00" type="box" pos=".100 -0.031 .785" size=".008 .013 .020" material="black" />
+            <geom name="z_bearing01" type="box" pos=".100 -0.031 .815" size=".008 .013 .020" material="black" />
+            <geom name="z_bearing10" type="box" pos=".100 0.031 .785" size=".008 .013 .020" material="black" />
+            <geom name="z_bearing11" type="box" pos=".100 0.031 .815" size=".008 .013 .020" material="black" />
+            <geom name="z_carriage_plate" type="box" material="z_orange" class="trim" pos=".126 0 .800" size=".018 .052 .038" />
+            <geom name="z_nut" type="box" material="copper" class="trim" pos=".102 0 .795" size=".009 .014 .021" />
+            <geom name="z_bolt_-0.036_0.775" type="cylinder" material="fastener" class="trim" pos=".134 -0.036 0.775" size=".0035 .0025" quat=".7071068 0 .7071068 0" />
+            <geom name="z_bolt_-0.036_0.825" type="cylinder" material="fastener" class="trim" pos=".134 -0.036 0.825" size=".0035 .0025" quat=".7071068 0 .7071068 0" />
+            <geom name="z_bolt_0.036_0.775" type="cylinder" material="fastener" class="trim" pos=".134 0.036 0.775" size=".0035 .0025" quat=".7071068 0 .7071068 0" />
+            <geom name="z_bolt_0.036_0.825" type="cylinder" material="fastener" class="trim" pos=".134 0.036 0.825" size=".0035 .0025" quat=".7071068 0 .7071068 0" />
+            <geom name="torch_ceramic" type="cylinder" material="aluminium" class="trim" pos=".115 0 .457" size=".011 .005" />
+            <geom name="torch_clamp_band" type="cylinder" material="aluminium" class="trim" pos=".115 0 .521" size=".027 .005" />
+            <geom name="welding_wire" type="cylinder" material="copper" class="trim" pos=".115 0 .402" size=".0006 .002" />
+            <geom name="camera_front_ring" type="cylinder" material="teal" class="trim" pos=".185 0 .496" size=".011 .002" />
+            <geom name="torch_cable_0" type="capsule" material="black" class="trim" size=".005" fromto=".12 .035 .550 .145 .045 .600" />
+            <geom name="torch_cable_1" type="capsule" material="black" class="trim" size=".005" fromto=".145 .045 .600 .160 .045 .715" />
+            <geom name="torch_cable_2" type="capsule" material="black" class="trim" size=".005" fromto=".160 .045 .715 .145 .045 .835" />
+          </body>
+          <geom name="z_screw" type="cylinder" material="steel" class="trim" pos=".100 0 .665" size=".004 .180" />
+          <geom name="z_coupling" type="cylinder" material="aluminium" class="trim" pos=".100 0 .860" size=".010 .015" />
+          <geom name="z_motor_mount" type="box" material="teal" class="trim" pos=".085 0 .862" size=".022 .050 .012" />
+          <geom name="z_motor_top" type="cylinder" material="aluminium" class="trim" pos=".100 0 .927" size=".026 .004" />
+          <geom name="z_thread_510" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.51" size=".0047 .0008" />
+          <geom name="z_thread_524" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.524" size=".0047 .0008" />
+          <geom name="z_thread_538" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.538" size=".0047 .0008" />
+          <geom name="z_thread_552" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.552" size=".0047 .0008" />
+          <geom name="z_thread_566" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.5660000000000001" size=".0047 .0008" />
+          <geom name="z_thread_580" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.5800000000000001" size=".0047 .0008" />
+          <geom name="z_thread_594" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.594" size=".0047 .0008" />
+          <geom name="z_thread_608" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.608" size=".0047 .0008" />
+          <geom name="z_thread_622" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.622" size=".0047 .0008" />
+          <geom name="z_thread_636" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.636" size=".0047 .0008" />
+          <geom name="z_thread_650" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.65" size=".0047 .0008" />
+          <geom name="z_thread_664" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.664" size=".0047 .0008" />
+          <geom name="z_thread_678" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.678" size=".0047 .0008" />
+          <geom name="z_thread_692" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.692" size=".0047 .0008" />
+          <geom name="z_thread_706" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.706" size=".0047 .0008" />
+          <geom name="z_thread_720" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.72" size=".0047 .0008" />
+          <geom name="z_thread_734" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.734" size=".0047 .0008" />
+          <geom name="z_thread_748" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.748" size=".0047 .0008" />
+          <geom name="z_thread_762" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.762" size=".0047 .0008" />
+          <geom name="z_thread_776" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.776" size=".0047 .0008" />
+          <geom name="z_thread_790" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.79" size=".0047 .0008" />
+          <geom name="z_thread_804" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.804" size=".0047 .0008" />
+          <geom name="z_thread_818" type="cylinder" material="aluminium" class="trim" pos=".100 0 0.8180000000000001" size=".0047 .0008" />
+          <geom name="y_nut" type="box" material="copper" class="trim" pos=".050 0 .800" size=".015 .022 .014" />
+        </body>
+        <geom name="x_nut" type="box" material="copper" class="trim" pos="0 -.235 .712" size=".025 .016 .016" />
+        <geom name="x_nut_link" type="box" material="blue" class="trim" pos="0 -.257 .721" size=".025 .012 .010" />
+        <geom name="y_screw" type="cylinder" material="steel" class="trim" size=".0045" fromto=".050 -.235 .800 .050 .235 .800" />
+        <geom name="y_motor" type="box" material="black" class="trim" pos=".050 -.285 .800" size=".025 .032 .025" />
+        <geom name="y_motor_flange" type="box" material="aluminium" class="trim" pos=".050 -.249 .800" size=".028 .004 .028" />
+        <geom name="y_end_-0.23" type="box" material="teal" class="trim" pos=".044 -0.23 .760" size=".012 .012 .032" />
+        <geom name="y_end_0.23" type="box" material="teal" class="trim" pos=".044 0.23 .760" size=".012 .012 .032" />
+      </body>
+      <geom name="x_screw" type="cylinder" material="steel" class="trim" size=".005" fromto="-.355 -.235 .712 .335 -.235 .712" />
+      <geom name="x_motor" type="box" material="black" class="trim" pos="-.395 -.235 .712" size=".030 .026 .026" />
+      <geom name="x_motor_flange" type="box" material="aluminium" class="trim" pos="-.362 -.235 .712" size=".004 .030 .030" />
+      <geom name="x_end_-0.36_-0.28" type="box" material="blue" class="trim" pos="-0.36 -0.28 .714" size=".014 .020 .014" />
+      <geom name="x_end_0.34_-0.28" type="box" material="blue" class="trim" pos="0.34 -0.28 .714" size=".014 .020 .014" />
+      <geom name="x_end_-0.36_0.28" type="box" material="blue" class="trim" pos="-0.36 0.28 .714" size=".014 .020 .014" />
+      <geom name="x_end_0.34_0.28" type="box" material="blue" class="trim" pos="0.34 0.28 .714" size=".014 .020 .014" />
+      <geom name="foot_bolt_-0.4_-0.28_-0.012" type="cylinder" material="fastener" class="trim" pos="-0.4 -0.29200000000000004 .033" size=".004 .003" />
+      <geom name="foot_bolt_-0.4_-0.28_0.012" type="cylinder" material="fastener" class="trim" pos="-0.4 -0.268 .033" size=".004 .003" />
+      <geom name="post_channel_-0.4_-0.28" type="box" material="fastener" class="trim" pos="-0.4 -0.30550000000000005 .345" size=".007 .0006 .280" />
+      <geom name="foot_bolt_-0.4_0.28_-0.012" type="cylinder" material="fastener" class="trim" pos="-0.4 0.268 .033" size=".004 .003" />
+      <geom name="foot_bolt_-0.4_0.28_0.012" type="cylinder" material="fastener" class="trim" pos="-0.4 0.29200000000000004 .033" size=".004 .003" />
+      <geom name="post_channel_-0.4_0.28" type="box" material="fastener" class="trim" pos="-0.4 0.2545 .345" size=".007 .0006 .280" />
+      <geom name="foot_bolt_0.4_-0.28_-0.012" type="cylinder" material="fastener" class="trim" pos="0.4 -0.29200000000000004 .033" size=".004 .003" />
+      <geom name="foot_bolt_0.4_-0.28_0.012" type="cylinder" material="fastener" class="trim" pos="0.4 -0.268 .033" size=".004 .003" />
+      <geom name="post_channel_0.4_-0.28" type="box" material="fastener" class="trim" pos="0.4 -0.30550000000000005 .345" size=".007 .0006 .280" />
+      <geom name="foot_bolt_0.4_0.28_-0.012" type="cylinder" material="fastener" class="trim" pos="0.4 0.268 .033" size=".004 .003" />
+      <geom name="foot_bolt_0.4_0.28_0.012" type="cylinder" material="fastener" class="trim" pos="0.4 0.29200000000000004 .033" size=".004 .003" />
+      <geom name="post_channel_0.4_0.28" type="box" material="fastener" class="trim" pos="0.4 0.2545 .345" size=".007 .0006 .280" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="x_position" joint="x_slide" ctrlrange="0 0.4" class="machine" />
+    <position name="y_position" joint="y_slide" ctrlrange="0 0.3" class="machine" />
+    <position name="z_position" joint="z_slide" ctrlrange="0 0.25" class="machine" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos=".20 .15 .10" ctrl=".20 .15 .10" />
+    <key name="weld_start" qpos=".145 .15 .228" ctrl=".145 .15 .228" />
+  </keyframe>
+</mujoco>
